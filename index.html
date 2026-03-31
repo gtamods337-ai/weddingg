@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Royal Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F5E17A;
+      --gold-dark: #A07820;
+      --black: #080808;
+    }
+
+    html { height: 100%; scroll-behavior: smooth; }
+
+    body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(175deg, #080808 0%, #0d0d0d 40%, #080808 100%);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ══════════════════════════════════
+       CURTAIN STAGE
+    ══════════════════════════════════ */
+    #curtain-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      cursor: pointer;
+      background: #060606;
+    }
+
+    /* ROD */
+    #curtain-rod {
+      position: absolute;
+      top: 0; left: -4px; right: -4px;
+      height: 18px;
+      background: linear-gradient(180deg,
+        #5a3e08 0%,
+        #c9a030 18%,
+        #ffe080 38%,
+        #d4af37 52%,
+        #a07820 70%,
+        #5a3e08 100%
+      );
+      z-index: 20;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.7), 0 1px 0 #ffe08044 inset;
+    }
+    #curtain-rod::before {
+      content: '';
+      position: absolute;
+      top: 3px; left: 8px; right: 8px; height: 4px;
+      background: rgba(255,255,200,0.18);
+      border-radius: 2px;
+    }
+    /* Finial balls */
+    #curtain-rod::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: -2px;
+      width: 22px; height: 22px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff5c0, #d4af37 45%, #7a5c0e);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .rod-finial-right {
+      position: absolute;
+      top: 50%; right: -2px;
+      width: 22px; height: 22px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff5c0, #d4af37 45%, #7a5c0e);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      z-index: 21;
+    }
+
+    /* Ring clips on rod */
+    .rod-ring {
+      position: absolute;
+      top: 1px;
+      width: 7px; height: 16px;
+      background: linear-gradient(90deg, #5a3e08, #ffe080, #5a3e08);
+      border-radius: 2px;
+      opacity: 0.9;
+    }
+
+    /* ── CURTAIN PANELS ── */
+    .curtain-wrap {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 52%;
+      overflow: hidden;
+      transition: none;
+      will-change: transform;
+    }
+    .curtain-wrap.left  { left: 0;  transform-origin: left top; }
+    .curtain-wrap.right { right: 0; transform-origin: right top; }
+
+    /* The SVG cloth inside each wrap */
+    .curtain-svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+
+    /* Drape shadow on inner edge */
+    .curtain-wrap.left::after,
+    .curtain-wrap.right::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 30px;
+      pointer-events: none;
+    }
+    .curtain-wrap.left::after  { right: 0; background: linear-gradient(to right, transparent, rgba(0,0,0,0.65)); }
+    .curtain-wrap.right::after { left: 0;  background: linear-gradient(to left,  transparent, rgba(0,0,0,0.65)); }
+
+    /* ── OPENING ANIMATION ── */
+    /* Left curtain swings/pulls to the left */
+    .curtain-wrap.left.open {
+      animation: curtainOpenLeft 2.2s cubic-bezier(0.4, 0, 0.15, 1) forwards;
+    }
+    /* Right curtain swings/pulls to the right */
+    .curtain-wrap.right.open {
+      animation: curtainOpenRight 2.2s cubic-bezier(0.4, 0, 0.15, 1) forwards;
+    }
+
+    @keyframes curtainOpenLeft {
+      0%   { transform: translateX(0%) scaleX(1); }
+      30%  { transform: translateX(-8%) scaleX(0.92); }
+      65%  { transform: translateX(-72%) scaleX(0.55); }
+      85%  { transform: translateX(-92%) scaleX(0.32); }
+      100% { transform: translateX(-110%) scaleX(0.2); }
+    }
+    @keyframes curtainOpenRight {
+      0%   { transform: translateX(0%) scaleX(1); }
+      30%  { transform: translateX(8%) scaleX(0.92); }
+      65%  { transform: translateX(72%) scaleX(0.55); }
+      85%  { transform: translateX(92%) scaleX(0.32); }
+      100% { transform: translateX(110%) scaleX(0.2); }
+    }
+
+    /* Idle gentle sway */
+    @keyframes idleSway {
+      0%,100% { filter: drop-shadow(0 0 0px transparent); }
+      50%      { filter: drop-shadow(-2px 0 3px rgba(0,0,0,0.3)); }
+    }
+
+    /* Touch hint */
+    #touch-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      pointer-events: none;
+      gap: 12px;
+    }
+    .hint-ring {
+      width: 68px; height: 68px;
+      border: 1.5px solid rgba(212,175,55,0.6);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      animation: pulseRing 2s ease-in-out infinite;
+      box-shadow: 0 0 24px rgba(212,175,55,0.25), inset 0 0 16px rgba(212,175,55,0.1);
+    }
+    .hint-ring span { font-size: 1.9rem; filter: drop-shadow(0 0 10px #D4AF37); }
+    .hint-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(245,225,122,0.85);
+      text-shadow: 0 0 20px rgba(212,175,55,0.6);
+      animation: pulseRing 2s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(0.93); }
+    }
+
+    /* ══════════════════════════════════
+       PETAL CANVAS
+    ══════════════════════════════════ */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    #petal-canvas.show { opacity: 1; }
+
+    /* ══════════════════════════════════
+       PAGE
+    ══════════════════════════════════ */
+    #page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+    }
+
+    #card-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════
+       GOLDEN FRAME
+    ══════════════════════════════════ */
+    #golden-frame {
+      width: min(94vw, 420px);
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 1.4s cubic-bezier(0.16,1,0.3,1), transform 1.4s cubic-bezier(0.16,1,0.3,1);
+      pointer-events: none;
+    }
+    #golden-frame.show {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: all;
+    }
+
+    .frame-border {
+      padding: 3px;
+      background: linear-gradient(135deg,
+        #8B6914 0%, #D4AF37 20%, #F5E17A 35%,
+        #A07820 50%, #D4AF37 65%, #F5E17A 80%, #8B6914 100%);
+      border-radius: 3px;
+      box-shadow:
+        0 0 0 1px #7a5c0e,
+        0 0 40px rgba(212,175,55,0.4),
+        0 0 80px rgba(212,175,55,0.2),
+        0 0 120px rgba(212,175,55,0.08);
+    }
+
+    .frame-body {
+      background: linear-gradient(170deg, #0d0c00 0%, #0f0f0f 40%, #090900 100%);
+      border-radius: 1px;
+      padding: 28px 22px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .frame-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .corner { position: absolute; width: 52px; height: 52px; pointer-events: none; }
+    .corner-tl { top: 6px; left: 6px; }
+    .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner-br { bottom: 6px; right: 6px; transform: scale(-1,-1); }
+
+    #frame-header { text-align: center; }
+    .blessing-text {
+      font-size: 0.68rem; letter-spacing: 0.38em;
+      text-transform: uppercase; color: rgba(212,175,55,0.47);
+      margin-bottom: 10px;
+    }
+    .together-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem; color: var(--gold-light);
+      text-shadow: 0 0 20px rgba(212,175,55,0.4), 0 0 40px rgba(212,175,55,0.2);
+      line-height: 1; margin-bottom: 12px;
+    }
+    .divider {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 auto 14px; width: 75%;
+    }
+    .dline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.67), transparent); }
+    .ddot  { width: 6px; height: 6px; background: #D4AF37; transform: rotate(45deg); flex-shrink: 0; }
+
+    #frame-tap-hint {
+      text-align: center; padding: 20px 0 10px; cursor: pointer;
+    }
+    #frame-tap-hint p {
+      font-size: 0.72rem; letter-spacing: 0.32em;
+      text-transform: uppercase; color: rgba(212,175,55,0.6);
+      animation: tapBlink 2s ease-in-out infinite;
+    }
+    @keyframes tapBlink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    #invite-content {
+      opacity: 0; max-height: 0; overflow: hidden;
+      transition: opacity 1.2s ease, max-height 1.4s ease;
+    }
+    #invite-content.show { opacity: 1; max-height: 1000px; }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem; color: #F5E17A;
+      text-shadow: 0 0 30px rgba(212,175,55,0.6), 0 0 60px rgba(212,175,55,0.3);
+      line-height: 1.15; text-align: center;
+    }
+    .amp { font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: var(--gold); display: block; }
+    .invite-body {
+      font-size: 0.82rem; line-height: 2; color: rgba(212,175,55,0.73);
+      letter-spacing: 0.06em; text-align: center; margin: 14px 0;
+    }
+    .date-box {
+      border: 1px solid rgba(212,175,55,0.27);
+      background: linear-gradient(135deg, rgba(212,175,55,0.03), rgba(212,175,55,0.06));
+      padding: 14px 18px; margin: 16px 0; text-align: center; position: relative;
+    }
+    .date-box::before {
+      content: '✦'; position: absolute; top: -9px; left: 50%;
+      transform: translateX(-50%); background: #0d0c00; padding: 0 7px;
+      color: #D4AF37; font-size: 0.65rem;
+    }
+    .date-num {
+      font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700;
+      color: #F5E17A; line-height: 1; text-shadow: 0 0 20px rgba(212,175,55,0.6);
+    }
+    .date-lbl { font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase; color: rgba(212,175,55,0.67); margin: 3px 0; }
+    .time-lbl { font-size: 0.78rem; letter-spacing: 0.18em; color: var(--gold); margin-top: 6px; }
+    .venue-block { text-align: center; margin-top: 16px; }
+    .venue-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--gold-light); letter-spacing: 0.1em; }
+    .venue-addr { font-size: 0.78rem; color: rgba(212,175,55,0.67); letter-spacing: 0.1em; line-height: 1.8; margin-top: 5px; }
+    .ornament { color: #D4AF37; font-size: 0.9rem; letter-spacing: 0.18em; text-align: center; margin: 14px 0; }
+
+    /* Scroll indicator */
+    #scroll-ind {
+      position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0; transition: opacity 1s ease 0.5s; z-index: 3; pointer-events: none;
+    }
+    #scroll-ind.show { opacity: 1; }
+    .sc-text { font-size: 0.58rem; letter-spacing: 0.38em; text-transform: uppercase; color: rgba(212,175,55,0.4); }
+    .sc-arr {
+      width: 16px; height: 16px;
+      border-right: 1px solid rgba(212,175,55,0.67); border-bottom: 1px solid rgba(212,175,55,0.67);
+      transform: rotate(45deg); animation: bdown 1.6s ease-in-out infinite;
+    }
+    @keyframes bdown {
+      0%,100% { transform: rotate(45deg) translate(0,0); }
+      50%      { transform: rotate(45deg) translate(4px,4px); }
+    }
+
+    /* ══════════════════════════════════
+       SECTIONS
+    ══════════════════════════════════ */
+    .section-wrap {
+      width: 100%; padding: 60px 20px 50px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .sec-title {
+      font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--gold-light);
+      text-shadow: 0 0 20px rgba(212,175,55,0.4); text-align: center; margin-bottom: 4px;
+    }
+    .sec-sub {
+      font-size: 0.66rem; letter-spacing: 0.42em;
+      text-transform: uppercase; color: rgba(212,175,55,0.53); text-align: center; margin-bottom: 32px;
+    }
+    .sec-divider {
+      width: 80%; max-width: 360px; display: flex; align-items: center; gap: 10px; margin: 0 auto 50px;
+    }
+
+    /* Countdown */
+    .cd-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; width: 100%; max-width: 370px; }
+    .cd-cell {
+      background: linear-gradient(160deg, #1c1500, #0d0d0d);
+      border: 1px solid rgba(212,175,55,0.27);
+      border-radius: 4px; padding: 16px 4px 12px; text-align: center;
+      box-shadow: 0 0 18px rgba(212,175,55,0.08), inset 0 0 12px rgba(0,0,0,0.33);
+      position: relative; overflow: hidden;
+    }
+    .cd-cell::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,0.07), transparent 55%);
+    }
+    .cd-num {
+      font-family: 'Playfair Display', serif; font-size: 2.3rem; font-weight: 700;
+      color: #F5E17A; text-shadow: 0 0 20px rgba(212,175,55,0.6); line-height: 1; position: relative;
+    }
+    .cd-lbl { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(212,175,55,0.53); margin-top: 6px; position: relative; }
+
+    /* QR */
+    .qr-frame {
+      padding: 3px;
+      background: linear-gradient(135deg, #8B6914, #D4AF37, #F5E17A, #A07820, #D4AF37);
+      border-radius: 4px; box-shadow: 0 0 30px rgba(212,175,55,0.27), 0 0 60px rgba(212,175,55,0.13); margin: 20px 0 16px;
+    }
+    .qr-inner { background: #fff; padding: 14px; border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+    .qr-inner img { width: 180px; height: 180px; display: block; image-rendering: pixelated; }
+    .qr-lbl { font-size: 0.7rem; letter-spacing: 0.36em; text-transform: uppercase; color: rgba(212,175,55,0.67); text-align: center; margin-bottom: 16px; }
+    .btn-outline {
+      padding: 10px 26px; border: 1px solid #D4AF37; background: transparent; color: #D4AF37;
+      font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; letter-spacing: 0.22em;
+      text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: background 0.3s;
+    }
+    .btn-outline:active { background: rgba(212,175,55,0.13); }
+
+    /* Footer */
+    #footer { width: 100%; padding: 30px 20px 60px; text-align: center; border-top: 1px solid rgba(212,175,55,0.13); }
+    .foot-script { font-family: 'Great Vibes', cursive; font-size: 2rem; color: rgba(212,175,55,0.53); }
+    .foot-sub { font-size: 0.62rem; letter-spacing: 0.3em; color: rgba(212,175,55,0.33); margin-top: 8px; text-transform: uppercase; }
+
+    /* QR Modal */
+    #qr-modal {
+      display: none; position: fixed; inset: 0; z-index: 8888;
+      background: rgba(0,0,0,0.87); align-items: center; justify-content: center; padding: 20px;
+    }
+    #qr-modal.open { display: flex; }
+    .modal-card {
+      background: linear-gradient(160deg, #111 0%, #0d0d0d 100%);
+      border: 1px solid rgba(212,175,55,0.4); border-radius: 6px; padding: 28px 22px;
+      width: 100%; max-width: 360px; box-shadow: 0 0 50px rgba(212,175,55,0.2);
+    }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #F5E17A; letter-spacing: 0.16em; text-align: center; margin-bottom: 14px; }
+    .modal-note { font-size: 0.76rem; color: rgba(212,175,55,0.53); text-align: center; margin-bottom: 16px; letter-spacing: 0.07em; }
+    .modal-input {
+      width: 100%; background: #0a0a0a; border: 1px solid rgba(212,175,55,0.4); color: #D4AF37;
+      padding: 10px 12px; font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+      border-radius: 3px; outline: none; margin-bottom: 14px;
+    }
+    .modal-input::placeholder { color: rgba(212,175,55,0.33); }
+    .modal-input:focus { border-color: #D4AF37; }
+    .btn-gold {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, #D4AF37, #A07820);
+      color: #080808; font-family: 'Playfair Display', serif;
+      font-size: 0.88rem; font-weight: 700; letter-spacing: 0.2em; border: none;
+      border-radius: 3px; cursor: pointer; margin-bottom: 10px;
+    }
+    .btn-cancel {
+      width: 100%; padding: 10px; background: transparent; border: 1px solid rgba(212,175,55,0.27);
+      color: rgba(212,175,55,0.6); font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem; letter-spacing: 0.15em; border-radius: 3px; cursor: pointer;
+    }
+
+    .fos { opacity: 0; transform: translateY(40px); transition: opacity 1s ease, transform 1s ease; }
+    .fos.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ CURTAIN STAGE ══════════════ -->
+<div id="curtain-stage">
+
+  <!-- Rod -->
+  <div id="curtain-rod">
+    <!-- Rings will be injected by JS -->
+    <div class="rod-finial-right"></div>
+  </div>
+
+  <!-- LEFT CURTAIN -->
+  <div class="curtain-wrap left" id="curtain-left">
+    <canvas class="curtain-svg" id="cv-left"></canvas>
+  </div>
+
+  <!-- RIGHT CURTAIN -->
+  <div class="curtain-wrap right" id="curtain-right">
+    <canvas class="curtain-svg" id="cv-right"></canvas>
+  </div>
+
+  <!-- Touch hint -->
+  <div id="touch-hint">
+    <div class="hint-ring"><span>✦</span></div>
+    <p class="hint-text">Touch to Open</p>
+  </div>
+</div>
+
+<!-- ══════════════ PETAL CANVAS ══════════════ -->
+<canvas id="petal-canvas"></canvas>
+
+<!-- ══════════════ PAGE ══════════════ -->
+<div id="page">
+
+  <div id="card-section">
+    <div id="golden-frame">
+      <div class="frame-border">
+        <div class="frame-body">
+
+          <!-- Corner ornaments -->
+          <div class="corner corner-tl">
+            <svg viewBox="0 0 60 60" fill="none">
+              <path d="M4 56 L4 4 L56 4" stroke="#D4AF37" stroke-width="1.4" fill="none"/>
+              <path d="M4 4 C4 18 18 18 18 18" stroke="#D4AF37" stroke-width="0.9" fill="none"/>
+              <path d="M4 28 C4 20 12 20 12 12" stroke="rgba(212,175,55,0.53)" stroke-width="0.7" fill="none"/>
+              <circle cx="4" cy="4" r="3" fill="#D4AF37"/>
+              <circle cx="32" cy="4" r="1.5" fill="rgba(212,175,55,0.4)"/>
+              <circle cx="4" cy="32" r="1.5" fill="rgba(212,175,55,0.4)"/>
+              <path d="M14 4 L14 8 L10 8" stroke="rgba(212,175,55,0.33)" stroke-width="0.6" fill="none"/>
+            </svg>
+          </div>
+          <div class="corner corner-tr">
+            <svg viewBox="0 0 60 60" fill="none">
+              <path d="M4 56 L4 4 L56 4" stroke="#D4AF37" stroke-width="1.4" fill="none"/>
+              <path d="M4 4 C4 18 18 18 18 18" stroke="#D4AF37" stroke-width="0.9" fill="none"/>
+              <path d="M4 28 C4 20 12 20 12 12" stroke="rgba(212,175,55,0.53)" stroke-width="0.7" fill="none"/>
+              <circle cx="4" cy="4" r="3" fill="#D4AF37"/>
+              <circle cx="32" cy="4" r="1.5" fill="rgba(212,175,55,0.4)"/>
+              <circle cx="4" cy="32" r="1.5" fill="rgba(212,175,55,0.4)"/>
+            </svg>
+          </div>
+          <div class="corner corner-bl">
+            <svg viewBox="0 0 60 60" fill="none">
+              <path d="M4 56 L4 4 L56 4" stroke="#D4AF37" stroke-width="1.4" fill="none"/>
+              <path d="M4 4 C4 18 18 18 18 18" stroke="#D4AF37" stroke-width="0.9" fill="none"/>
+              <circle cx="4" cy="4" r="3" fill="#D4AF37"/>
+              <circle cx="32" cy="4" r="1.5" fill="rgba(212,175,55,0.4)"/>
+              <circle cx="4" cy="32" r="1.5" fill="rgba(212,175,55,0.4)"/>
+            </svg>
+          </div>
+          <div class="corner corner-br">
+            <svg viewBox="0 0 60 60" fill="none">
+              <path d="M4 56 L4 4 L56 4" stroke="#D4AF37" stroke-width="1.4" fill="none"/>
+              <path d="M4 4 C4 18 18 18 18 18" stroke="#D4AF37" stroke-width="0.9" fill="none"/>
+              <circle cx="4" cy="4" r="3" fill="#D4AF37"/>
+              <circle cx="32" cy="4" r="1.5" fill="rgba(212,175,55,0.4)"/>
+              <circle cx="4" cy="32" r="1.5" fill="rgba(212,175,55,0.4)"/>
+            </svg>
+          </div>
+
+          <!-- Frame header -->
+          <div id="frame-header">
+            <p class="blessing-text">— With the Blessings of God —</p>
+            <div class="together-script">Together</div>
+            <div class="divider"><div class="dline"></div><div class="ddot"></div><div class="dline"></div></div>
+          </div>
+
+          <!-- Tap hint inside frame -->
+          <div id="frame-tap-hint">
+            <p>✦ &nbsp; Tap to reveal invitation &nbsp; ✦</p>
+          </div>
+
+          <!-- Hidden invite content -->
+          <div id="invite-content">
+            <div class="couple-names">
+              Ali Raza<br>
+              <span class="amp">&amp;</span>
+              Ayeza Javed
+            </div>
+            <div class="divider" style="margin: 16px auto;"><div class="dline"></div><div class="ddot"></div><div class="dline"></div></div>
+            <p class="invite-body">
+              We joyfully invite you to witness<br>
+              the union of two hearts as they begin<br>
+              their sacred journey in love &amp; life.
+            </p>
+            <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
+            <div class="date-box">
+              <div class="date-lbl">Wednesday · April</div>
+              <div class="date-num">15</div>
+              <div class="date-lbl">2026</div>
+              <div class="time-lbl">7:00 PM Onwards</div>
+            </div>
+            <div class="venue-block">
+              <div class="venue-name">Celebration Marquee</div>
+              <div class="venue-addr">Garhi Shahu, Lahore</div>
+            </div>
+            <div class="ornament" style="margin-top: 18px;">✦ &nbsp; ❧ &nbsp; ✦</div>
+            <p style="font-size:0.74rem; letter-spacing:0.14em; color:rgba(212,175,55,0.53); font-style:italic; text-align:center; margin-bottom:6px;">
+              Your presence will make our day<br>truly unforgettable.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div id="scroll-ind">
+      <p class="sc-text">Scroll Down</p>
+      <div class="sc-arr"></div>
+    </div>
+  </div><!-- /card-section -->
+
+  <!-- ══════ COUNTDOWN ══════ -->
+  <div class="section-wrap fos" id="sec-countdown">
+    <div class="sec-divider"><div class="dline"></div><div class="ddot"></div><div class="dline"></div></div>
+    <p class="sec-title">Counting Down</p>
+    <p class="sec-sub">Until we say "I Do"</p>
+    <div class="cd-grid">
+      <div class="cd-cell"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Mins</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Secs</div></div>
+    </div>
+  </div>
+
+  <!-- ══════ QR CODE ══════ -->
+  <div class="section-wrap fos" id="sec-qr">
+    <div class="sec-divider"><div class="dline"></div><div class="ddot"></div><div class="dline"></div></div>
+    <p class="sec-title">Join Us</p>
+    <p class="sec-sub">Scan to RSVP &amp; Get Directions</p>
+    <div class="qr-frame">
+      <div class="qr-inner">
+        <img id="qr-img"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://maps.google.com/?q=Celebration+Marquee+Garhi+Shahu+Lahore&format=png"
+          alt="QR Code" />
+      </div>
+    </div>
+    <p class="qr-lbl">Scan with your camera</p>
+  </div>
+
+  <!-- ══════ FOOTER ══════ -->
+  <div id="footer" class="fos">
+    <div class="ornament">✦ &nbsp; ❧ &nbsp; ✦</div>
+    <p class="foot-script">Ali Raza &amp; Ayeza Javed</p>
+    <p class="foot-sub">April 15, 2026 · Lahore</p>
+    <div class="sec-divider" style="margin: 18px auto 0; width: 60%;">
+      <div class="dline"></div><div class="ddot"></div><div class="dline"></div>
+    </div>
+    <p style="font-size:0.58rem; color:rgba(212,175,55,0.2); margin-top:14px; letter-spacing:0.14em;">Made with ♥ &amp; Gold</p>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ══════ QR MODAL ══════ -->
+<div id="qr-modal">
+  <div class="modal-card">
+    <p class="modal-title">✦ &nbsp; Customize QR Code &nbsp; ✦</p>
+    <p class="modal-note">Enter the URL or text for your QR code.</p>
+    <input class="modal-input" id="qr-url" type="url"
+      placeholder="https://your-wedding-site.com"
+      value="https://maps.google.com/?q=Celebration+Marquee+Garhi+Shahu+Lahore" />
+    <button class="btn-gold" onclick="applyQR()">Generate QR Code</button>
+    <button class="btn-cancel" onclick="closeQRModal()">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  CURTAIN — Canvas drawn realistic cloth folds
+//  Approach: draw vertical pleated fabric using bezier
+//  curves across the width, column-by-column, with
+//  proper depth shading — NO physics snake nonsense
+// ══════════════════════════════════════════════════════
+
+let stage = 0;
+let curtainOpened = false;
+
+const cvL = document.getElementById('cv-left');
+const cvR = document.getElementById('cv-right');
+const ctxL = cvL.getContext('2d');
+const ctxR = cvR.getContext('2d');
+
+let cW, cH; // canvas dimensions (each half)
+let fullW;  // total screen width
+
+// Animation state
+let idleT = 0;
+let openProgress = 0; // 0..1 opening
+let isOpening = false;
+let openStartTime = null;
+const OPEN_DUR = 2000;
+
+function resizeCurtains() {
+  fullW = window.innerWidth;
+  cW = Math.ceil(fullW * 0.52);
+  cH = window.innerHeight;
+  cvL.width  = cW; cvL.height = cH;
+  cvR.width  = cW; cvR.height = cH;
+}
+resizeCurtains();
+
+// Add rod rings
+(function addRings() {
+  const rod = document.getElementById('curtain-rod');
+  const n = Math.floor(window.innerWidth / 28);
+  for (let i = 0; i < n; i++) {
+    const ring = document.createElement('div');
+    ring.className = 'rod-ring';
+    ring.style.left = (18 + i * 28) + 'px';
+    rod.appendChild(ring);
+  }
+})();
+
+// ── EASING ──
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+}
+
+// ── DRAW ONE CURTAIN PANEL ──
+// side: 'left' | 'right'
+// progress: 0 = fully closed, 1 = fully open
+// The curtain hangs from the top. We draw pleats as
+// a series of vertical "fold columns" using fill paths.
+// Each fold has a lit face and a shadowed face,
+// giving gorgeous 3D velvet look.
+
+function drawCurtainPanel(ctx, side, progress, idleT) {
+  ctx.clearRect(0, 0, cW, cH);
+
+  const FOLDS = 7;           // number of folds across curtain
+  const foldW = cW / FOLDS;  // width per fold pair (peak + valley)
+
+  // How much the curtain has "gathered" as it opens
+  // At progress=1 all fabric is bunched to the outer side
+  // effectiveW: the width the curtain occupies on screen
+  const effectiveW = cW * (1 - progress * 0.96);
+
+  // Idle sway: small horizontal breathing
+  const swayAmp = isOpening ? 0 : 3;
+  const sway = Math.sin(idleT * 0.9) * swayAmp;
+
+  // Number of columns to draw (more = smoother)
+  const COLS = 80;
+  const colW  = effectiveW / COLS;
+
+  // Precompute the x-profile: a sine wave across the curtain width
+  // This gives the folded shape — peaks and valleys
+  // Amplitude of folds (how deep the pleats are)
+  // Folds are deeper at the bottom (gravity) and shallower at top
+  // As curtain opens, folds compress and deepen (bunching)
+  const ROWS = 120;
+
+  // Draw column by column, row by row as filled quads
+  // For each column: x = effectiveW position, shifted by sway
+  // For each row: y = screen height position
+  // Color based on which phase of the sine wave we're at (lit peak vs dark valley)
+
+  // The sine wave profile across the curtain width at a given row
+  // returns a displacement value -1..1 (positive = toward viewer = lit)
+  function foldProfile(colT, rowT) {
+    // colT: 0..1 across curtain width
+    // rowT: 0..1 from top to bottom
+    // More folds as curtain opens (bunching effect)
+    const foldCount = FOLDS * (1 + progress * 1.8);
+    // Amplitude grows toward bottom (gravity drape)
+    const amp = 0.5 + rowT * 0.5;
+    // Slight idle breathing
+    const breathe = Math.sin(idleT * 0.6 + colT * 3) * (isOpening ? 0 : 0.06);
+    return Math.sin(colT * Math.PI * 2 * foldCount + breathe) * amp;
+  }
+
+  // Draw row-by-row strips
+  const rowH = cH / ROWS;
+  for (let row = 0; row < ROWS; row++) {
+    const y0 = row * rowH;
+    const y1 = y0 + rowH + 0.5; // slight overlap to avoid gaps
+    const rowT = row / ROWS;
+
+    // Slight vertical compression near top (pinned to rod)
+    const rowScale = 0.97 + rowT * 0.03;
+
+    for (let col = 0; col < COLS; col++) {
+      const colT0 = col / COLS;
+      const colT1 = (col + 1) / COLS;
+
+      // X positions on screen
+      let x0, x1;
+      if (side === 'left') {
+        x0 = colT0 * effectiveW + sway * rowT;
+        x1 = colT1 * effectiveW + sway * rowT;
+      } else {
+        // Right curtain: x is mirrored (0 = center seam, effectiveW = outer edge)
+        x0 = cW - colT1 * effectiveW - sway * rowT;
+        x1 = cW - colT0 * effectiveW - sway * rowT;
+      }
+
+      // Fold profile at left and right edges of this column
+      const fold0 = foldProfile(colT0, rowT);
+      const fold1 = foldProfile(colT1, rowT);
+      const foldAvg = (fold0 + fold1) * 0.5;
+
+      // ── SHADING ──
+      // foldAvg: +1 = bright peak, -1 = dark valley
+      // Map to a light factor
+      const lightFactor = (foldAvg + 1) * 0.5; // 0..1
+
+      // Black cloth color: near-black in valleys, dark charcoal at peaks
+      // Base hue: very dark with slight warm undertone
+      const darkBase  = 8;   // valley: near black
+      const brightPeak = 42;  // peak: dark charcoal with slight warmth
+
+      const lv = darkBase + lightFactor * lightFactor * (brightPeak - darkBase);
+
+      // Add subtle gold sheen only at very bright peaks
+      const goldSheen = Math.max(0, lightFactor - 0.72) * 2.5; // 0..0.7ish
+      const rv = Math.round(lv + goldSheen * 28);
+      const gv = Math.round(lv + goldSheen * 18);
+      const bv = Math.round(lv - goldSheen * 4);
+
+      // Edge darkening (outer edge of curtain is darker)
+      let edgeT = side === 'left' ? (1 - colT0) : colT0; // 0=outer edge, 1=inner seam
+      const edgeDark = 0.55 + edgeT * 0.45;
+
+      // Top darkening (pinned at rod, in shadow)
+      const topDark = 0.4 + rowT * 0.6;
+
+      const finalR = Math.min(255, Math.round(rv * edgeDark * topDark));
+      const finalG = Math.min(255, Math.round(gv * edgeDark * topDark));
+      const finalB = Math.min(255, Math.round(bv * edgeDark * topDark));
+
+      ctx.fillStyle = `rgb(${finalR},${finalG},${finalB})`;
+      ctx.fillRect(Math.floor(x0), Math.floor(y0), Math.ceil(x1 - x0) + 1, Math.ceil(y1 - y0) + 0.5);
+    }
+  }
+
+  // ── BOTTOM HEM: wavy gold fringe ──
+  const lastY = cH - 2;
+  for (let col = 0; col < COLS; col++) {
+    const colT = (col + 0.5) / COLS;
+    const fold = foldProfile(colT, 1.0);
+    const brightness = (fold + 1) * 0.5;
+
+    let xPos = side === 'left'
+      ? colT * effectiveW + sway
+      : cW - colT * effectiveW - sway;
+
+    const fLen = 14 + brightness * 10 + Math.sin(col * 0.7 + idleT) * 4;
+    const grad = ctx.createLinearGradient(xPos, lastY, xPos, lastY + fLen);
+    const alpha = 0.3 + brightness * 0.5;
+    grad.addColorStop(0, `rgba(180,140,40,${alpha})`);
+    grad.addColorStop(0.5, `rgba(212,175,55,${alpha * 0.6})`);
+    grad.addColorStop(1, 'rgba(180,140,40,0)');
+    ctx.beginPath();
+    ctx.moveTo(xPos, lastY);
+    ctx.lineTo(xPos + Math.sin(col * 0.9 + idleT * 0.5) * 2, lastY + fLen);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+  }
+
+  // ── INNER EDGE SHADOW (center seam shadow) ──
+  const shadowW = 22;
+  let sgX, sgDir;
+  if (side === 'left') {
+    sgX = effectiveW - shadowW;
+    const sg = ctx.createLinearGradient(sgX, 0, sgX + shadowW, 0);
+    sg.addColorStop(0, 'rgba(0,0,0,0)');
+    sg.addColorStop(1, 'rgba(0,0,0,0.75)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(sgX, 0, shadowW, cH);
+  } else {
+    sgX = cW - effectiveW;
+    const sg = ctx.createLinearGradient(sgX, 0, sgX + shadowW, 0);
+    sg.addColorStop(0, 'rgba(0,0,0,0.75)');
+    sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(sgX, 0, shadowW, cH);
+  }
+
+  // ── FABRIC TEXTURE OVERLAY: fine horizontal weave lines ──
+  ctx.globalAlpha = 0.035;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 0.5;
+  for (let fy = 0; fy < cH; fy += 3) {
+    ctx.beginPath();
+    ctx.moveTo(0, fy);
+    ctx.lineTo(cW, fy);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ── MAIN RENDER LOOP ──
+let rafId = null;
+function renderLoop(ts) {
+  idleT = ts * 0.001;
+
+  if (isOpening && openStartTime !== null) {
+    const elapsed = ts - openStartTime;
+    openProgress = Math.min(elapsed / OPEN_DUR, 1);
+    const ease = easeInOutCubic(openProgress);
+
+    drawCurtainPanel(ctxL, 'left',  ease, idleT);
+    drawCurtainPanel(ctxR, 'right', ease, idleT);
+
+    if (openProgress >= 1) {
+      isOpening = false;
+      curtainOpened = true;
+      // Hide curtain stage
+      setTimeout(() => {
+        const stage_el = document.getElementById('curtain-stage');
+        stage_el.style.transition = 'opacity 0.6s ease';
+        stage_el.style.opacity = '0';
+        setTimeout(() => { stage_el.style.display = 'none'; }, 650);
+      }, 200);
+      return; // stop loop
+    }
+  } else if (!curtainOpened) {
+    drawCurtainPanel(ctxL, 'left',  0, idleT);
+    drawCurtainPanel(ctxR, 'right', 0, idleT);
+  }
+
+  rafId = requestAnimationFrame(renderLoop);
+}
+requestAnimationFrame(renderLoop);
+
+// ── OPEN CURTAINS ──
+function openCurtains() {
+  if (isOpening || curtainOpened) return;
+  isOpening = true;
+
+  const hint = document.getElementById('touch-hint');
+  hint.style.transition = 'opacity 0.35s';
+  hint.style.opacity = '0';
+
+  requestAnimationFrame(ts => {
+    openStartTime = ts;
+  });
+
+  // Show frame after curtain is mostly open
+  setTimeout(() => {
+    document.getElementById('golden-frame').classList.add('show');
+    document.getElementById('petal-canvas').classList.add('show');
+    initPetals();
+    setTimeout(() => {
+      document.getElementById('scroll-ind').classList.add('show');
+    }, 800);
+  }, 1400);
+}
+
+// ══════════════════════════════════════
+//  PETAL SYSTEM
+// ══════════════════════════════════════
+let petalRunning = false;
+function initPetals() {
+  if (petalRunning) return;
+  petalRunning = true;
+  const cv = document.getElementById('petal-canvas');
+  cv.width  = window.innerWidth;
+  cv.height = window.innerHeight;
+  const ctx = cv.getContext('2d');
+  const COLORS = [[212,175,55],[245,225,122],[160,120,32],[201,168,76],[255,240,160]];
+
+  function mkPetal(init) {
+    const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+    return {
+      x: Math.random() * cv.width,
+      y: init ? Math.random() * cv.height : -20,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: 0.5 + Math.random() * 1.0,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.03,
+      w: 8 + Math.random() * 10,
+      h: 4 + Math.random() * 5,
+      alpha: 0.25 + Math.random() * 0.45,
+      color: c,
+      sw: Math.random() * Math.PI * 2,
+      sws: 0.007 + Math.random() * 0.01
+    };
+  }
+
+  const petals = Array.from({ length: 42 }, () => mkPetal(true));
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    petals.forEach(p => {
+      p.sw += p.sws; p.x += p.vx + Math.sin(p.sw) * 0.4; p.y += p.vy; p.rot += p.vrot;
+      if (p.y > cv.height + 20) Object.assign(p, mkPetal(false));
+      if (p.x < -30 || p.x > cv.width + 30) p.x = Math.random() * cv.width;
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.alpha;
+      const [r,g,b] = p.color;
+      const grd = ctx.createRadialGradient(0,0,0,0,0,p.w);
+      grd.addColorStop(0,   `rgba(${r+40},${g+30},${b},1)`);
+      grd.addColorStop(0.55,`rgba(${r},${g},${b},0.85)`);
+      grd.addColorStop(1,   `rgba(${r-20},${g-20},0,0)`);
+      ctx.beginPath(); ctx.ellipse(0,0,p.w,p.h,0,0,Math.PI*2);
+      ctx.fillStyle = grd; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-p.w*0.65,0); ctx.lineTo(p.w*0.65,0);
+      ctx.strokeStyle = `rgba(${r+60},${g+50},${b+10},0.25)`; ctx.lineWidth = 0.5; ctx.stroke();
+      ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize', () => { cv.width = window.innerWidth; cv.height = window.innerHeight; });
+}
+
+// ══════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════
+function updateCountdown() {
+  const target = new Date('2026-04-15T19:00:00');
+  const now = new Date();
+  let diff = Math.max(0, target - now);
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000) / 60000);
+  const secs  = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ══════════════════════════════════════
+//  SCROLL FADE
+// ══════════════════════════════════════
+function checkFOS() {
+  document.querySelectorAll('.fos').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.92) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', checkFOS, { passive: true });
+setInterval(checkFOS, 350);
+checkFOS();
+
+// ══════════════════════════════════════
+//  QR MODAL
+// ══════════════════════════════════════
+function openQRModal()  { document.getElementById('qr-modal').classList.add('open'); }
+function closeQRModal() { document.getElementById('qr-modal').classList.remove('open'); }
+function applyQR() {
+  const url = document.getElementById('qr-url').value.trim();
+  if (!url) return;
+  document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}&format=png`;
+  closeQRModal();
+}
+
+// ══════════════════════════════════════
+//  INTERACTION FLOW
+// ══════════════════════════════════════
+const stageEl = document.getElementById('curtain-stage');
+stageEl.addEventListener('touchstart', e => {
+  e.preventDefault();
+  if (stage === 0) { stage = 1; openCurtains(); }
+}, { passive: false });
+stageEl.addEventListener('click', () => {
+  if (stage === 0) { stage = 1; openCurtains(); }
+});
+
+document.getElementById('frame-tap-hint').addEventListener('touchstart', e => {
+  e.stopPropagation(); revealContent();
+}, { passive: true });
+document.getElementById('frame-tap-hint').addEventListener('click', e => {
+  e.stopPropagation(); revealContent();
+});
+
+function revealContent() {
+  if (stage !== 1) return;
+  stage = 2;
+  const hint = document.getElementById('frame-tap-hint');
+  hint.style.transition = 'opacity 0.5s';
+  hint.style.opacity = '0';
+  setTimeout(() => {
+    hint.style.display = 'none';
+    document.getElementById('invite-content').classList.add('show');
+  }, 500);
+}
+</script>
+</body>
+</html>
